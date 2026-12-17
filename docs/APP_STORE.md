@@ -44,12 +44,12 @@ better served by an email address, so consider adding one to `site/index.html`.
 ## Website
 
 `site/` is a static page with the app description, icon and privacy policy. It
-is the Vercel project `chirp-app` in the riomarmccartney personal space, served
+is the Vercel project `chirp` in the upcoming studio team, served
 at <https://chirp-ios.vercel.app>. It isn't connected to Git, so redeploy by
 hand after editing:
 
 ```sh
-cd site && vercel deploy --prod --scope riomarmccartney
+cd site && vercel deploy --prod --scope upcomingstudio
 ```
 
 The privacy policy in `site/privacy/index.html` is the only copy. It is also
