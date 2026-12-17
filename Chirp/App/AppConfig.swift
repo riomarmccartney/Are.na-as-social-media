@@ -3,7 +3,9 @@ import Foundation
 
 enum AppConfig {
     static let redirectURI = URL(string: "arenapost://oauth/callback")!
-    static let repositoryURL = URL(string: "https://github.com/riomarmccartney/Are.na-as-social-media")!
+    static let repositoryURL = URL(string: "https://github.com/upcomingstudio/chirp")!
+    /// The site in `site/`, deployed to Vercel. App Store Connect links here too.
+    static let privacyPolicyURL = URL(string: "https://chirp-ios.vercel.app/privacy")!
 
     /// `ARENA_CLIENT_ID` from `Config/Local.xcconfig`, via Info.plist.
     static var clientID: String? {

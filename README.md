@@ -1,6 +1,6 @@
-# Are.na-as-social-media
+# Chirp
 
-**Chirp** — an iOS app that opens straight into a Threads-style composer and
+An iOS app that opens straight into a Threads-style composer and
 posts each entry as a block to one Are.na channel. It was first called
 ArenaPost, which is why the bundle ID, `arenapost://` URL scheme and Keychain
 service still use that name; changing them would reinstall the app and break

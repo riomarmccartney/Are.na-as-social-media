@@ -1,0 +1,92 @@
+:root {
+  --ink: #000;
+  --paper: #fff;
+  --secondary: #6b6b6b;
+  --hairline: #e0e0e0;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #fff;
+    --paper: #000;
+    --secondary: #9a9a9a;
+    --hairline: #2a2a2a;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.5 Arial, "Helvetica Neue", Helvetica, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+main {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 4rem 1.5rem 3rem;
+}
+
+.icon {
+  display: block;
+  width: 128px;
+  height: 128px;
+  border-radius: 22.5%;
+  border: 1px solid var(--hairline);
+}
+
+h1 {
+  margin: 1.5rem 0 0.25rem;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+h2 {
+  margin: 2.5rem 0 0.5rem;
+  font-size: 1.0625rem;
+}
+
+.lede {
+  margin: 0;
+  color: var(--secondary);
+}
+
+ul {
+  padding-left: 1.2rem;
+}
+
+li + li {
+  margin-top: 0.25rem;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.15em;
+}
+
+.status {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  font-size: 0.9375rem;
+}
+
+footer {
+  margin-top: 4rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--hairline);
+  color: var(--secondary);
+  font-size: 0.875rem;
+}
+
+footer a + a {
+  margin-left: 1rem;
+}
