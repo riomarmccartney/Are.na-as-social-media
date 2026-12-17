@@ -44,13 +44,9 @@ better served by an email address, so consider adding one to `site/index.html`.
 ## Website
 
 `site/` is a static page with the app description, icon and privacy policy. It
-is the Vercel project `chirp` in the upcoming studio team, served
-at <https://chirp-ios.vercel.app>. It isn't connected to Git, so redeploy by
-hand after editing:
-
-```sh
-cd site && vercel deploy --prod --scope upcomingstudio
-```
+is the Vercel project `chirp` in the upcoming studio team (root directory
+`site`), served at <https://chirp-ios.vercel.app>. It is connected to this
+repository: pushes to `main` go live, and pull requests get a preview link.
 
 The privacy policy in `site/privacy/index.html` is the only copy. It is also
 linked from the app (Settings → About → Privacy policy). Keep it in step with
