@@ -38,8 +38,8 @@ uploading is covered in [`RELEASE.md`](RELEASE.md).
 | Copyright | 2026 (your name or company) |
 | Price | Free |
 
-The support page's only contact is GitHub issues. App Review and users are
-better served by an email address, so consider adding one to `site/index.html`.
+Support contact on the site and in the privacy policy:
+moshimoshi@upcoming.studio.
 
 ## Website
 
@@ -134,7 +134,7 @@ changes (e.g. adding crash reporting).
   **Are.na** account in the sign-in fields. Give it a channel that already has
   a few blocks and a comment, and set it as the default channel before
   submitting.
-- **Contact:** your name, phone and email.
+- **Contact:** your name and phone, email moshimoshi@upcoming.studio.
 - **Notes:**
 
 > Chirp is a client for Are.na (are.na), a service for collecting and connecting content. Sign in with the demo Are.na account above: tap "Sign in with Are.na" and enter the credentials on Are.na's own sign-in page.
@@ -169,7 +169,9 @@ people. Apps that show user-generated content must offer:
 3. a way to filter objectionable material, and
 4. published contact information.
 
-Chirp has none of these yet. It may pass as a personal posting tool, but
+Chirp has the contact email (on the support page) and lets you delete your
+own comments. Are.na's API only lets a comment's author delete it, and has no
+report or block endpoints, so the rest would have to be built in the app. It may pass as a personal posting tool, but
 reviewers often apply 1.2 to anything with comments. The smallest fix would be:
 
 - a **Report** action on blocks and comments that opens Are.na's report flow
