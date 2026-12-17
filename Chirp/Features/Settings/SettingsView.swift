@@ -97,6 +97,9 @@ struct SettingsView: View {
                         Link(destination: URL(string: "https://www.are.na")!) {
                             AboutRow(label: "Open Are.na") { linkArrow }
                         }
+                        Link(destination: AppConfig.privacyPolicyURL) {
+                            AboutRow(label: "Privacy policy") { linkArrow }
+                        }
                         Link(destination: AppConfig.repositoryURL) {
                             AboutRow(label: "Source code") { linkArrow }
                         }

@@ -15,9 +15,8 @@ uploading is covered in [`RELEASE.md`](RELEASE.md).
 - [ ] App record created in App Store Connect (bundle ID
       `studio.upcoming.arenapost`). The name **Chirp** may already be taken.
       If it is, App Store Connect says so when you create the record.
-- [ ] The release workflow and `docs/PRIVACY.md` are on `main`. The Actions
-      tab only offers manual workflows from the default branch, and the
-      privacy policy URL below points at `main`.
+- [ ] The release workflow is on `main`. The Actions tab only offers manual
+      workflows from the default branch.
 - [ ] A demo Are.na account for App Review (see "App Review information").
 - [ ] Screenshots taken (see "Screenshots").
 - [ ] First build uploaded with the release workflow and tested in TestFlight
@@ -33,13 +32,31 @@ uploading is covered in [`RELEASE.md`](RELEASE.md).
 | Primary category | Social Networking |
 | Secondary category | Productivity |
 | Content rights | Doesn't contain, show or access third-party content: **No**. It shows Are.na content the user has access to. |
-| Privacy policy URL | <https://github.com/riomarmccartney/Are.na-as-social-media/blob/main/docs/PRIVACY.md> |
-| Support URL | <https://github.com/riomarmccartney/Are.na-as-social-media/issues> |
+| Privacy policy URL | <https://chirp-ios.vercel.app/privacy> |
+| Support URL | <https://chirp-ios.vercel.app> |
+| Marketing URL | <https://chirp-ios.vercel.app> |
 | Copyright | 2026 (your name or company) |
 | Price | Free |
 
-The support URL needs a way to contact you. GitHub issues work, but a page
-with an email address is better for App Review and users.
+The support page's only contact is GitHub issues. App Review and users are
+better served by an email address, so consider adding one to `site/index.html`.
+
+## Website
+
+`site/` is a static page with the app description, icon and privacy policy. It
+is the Vercel project `chirp-app` in the riomarmccartney personal space, served
+at <https://chirp-ios.vercel.app>. It isn't connected to Git, so redeploy by
+hand after editing:
+
+```sh
+cd site && vercel deploy --prod --scope riomarmccartney
+```
+
+The privacy policy in `site/privacy/index.html` is the only copy. It is also
+linked from the app (Settings → About → Privacy policy). Keep it in step with
+`Chirp/Resources/PrivacyInfo.xcprivacy` and the App Privacy answers below.
+Change the "Coming soon" line in `site/index.html` to an App Store link once
+the app is live.
 
 ## Version text
 
