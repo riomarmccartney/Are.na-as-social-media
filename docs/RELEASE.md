@@ -84,11 +84,14 @@ TestFlight after Apple finishes processing it.
 
 ## Notes
 
-- Export compliance: unless `ITSAppUsesNonExemptEncryption` is set in the
-  Info.plist (`project.yml`), App Store Connect asks the encryption question for
-  every build before it can be tested or submitted.
+- Export compliance: `ITSAppUsesNonExemptEncryption` is `false` in
+  `project.yml` (the app only uses HTTPS through Apple's APIs), so builds don't
+  wait on the encryption question. Revisit it if the app ever adds its own
+  cryptography.
 - Store listing (description, screenshots, privacy) is edited in App Store
-  Connect; the lane skips metadata so it never overwrites it.
+  Connect; the lane skips metadata so it never overwrites it. The text to paste
+  in, the App Privacy answers and the review notes are in
+  [`APP_STORE.md`](APP_STORE.md).
 - To release locally, put the `.p8` at `secrets/AuthKey.p8` (git-ignored) or
   export `APPSTORE_AUTH_KEY`, export the other secrets and variables above,
   run `xcodegen generate`, then `bundle exec fastlane ios release`.

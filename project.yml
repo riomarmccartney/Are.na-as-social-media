@@ -46,6 +46,9 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         ArenaClientID: $(ARENA_CLIENT_ID)
+        # Only HTTPS through Apple's own APIs, which is exempt, so App Store
+        # Connect doesn't ask the export-compliance question for every build.
+        ITSAppUsesNonExemptEncryption: false
         UILaunchScreen: {}
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait

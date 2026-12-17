@@ -35,10 +35,13 @@ func starPath(center: CGPoint, radius: CGFloat) -> CGPath {
 }
 
 func writeIcon(named name: String, background: CGColor?, star: CGColor) throws {
+    // Icons with a background are written without an alpha channel: App Store
+    // Connect rejects a marketing icon that has one, even if every pixel is opaque.
+    let alpha: CGImageAlphaInfo = background == nil ? .premultipliedLast : .noneSkipLast
     let context = CGContext(
         data: nil, width: size, height: size, bitsPerComponent: 8, bytesPerRow: 0,
         space: CGColorSpace(name: CGColorSpace.sRGB)!,
-        bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+        bitmapInfo: alpha.rawValue
     )!
     // Flip so y grows downward, matching SwiftUI.
     context.translateBy(x: 0, y: CGFloat(size))
