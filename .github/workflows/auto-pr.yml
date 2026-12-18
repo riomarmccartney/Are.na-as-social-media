@@ -1,0 +1,50 @@
+# Opens a pull request into the default branch when commits land on
+# dev, develop or staging. If one is already open, GitHub adds the new
+# commits to it, so there is nothing to do.
+name: Auto PR
+
+on:
+  push:
+    branches: [dev, develop, staging]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: auto-pr-${{ github.ref }}
+
+jobs:
+  open-pr:
+    if: github.ref_name != github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Open a pull request if there isn't one
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          HEAD: ${{ github.ref_name }}
+          BASE: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+
+          existing=$(gh api "repos/$REPO/pulls?state=open&head=$OWNER:$HEAD&base=$BASE" --jq '.[0].html_url // empty')
+          if [ -n "$existing" ]; then
+            echo "Already open: $existing"
+            exit 0
+          fi
+
+          changed=$(gh api "repos/$REPO/compare/$BASE...$HEAD" --jq '.files | length')
+          if [ "$changed" -eq 0 ]; then
+            echo "$HEAD has no changes that $BASE doesn't have."
+            exit 0
+          fi
+
+          gh api "repos/$REPO/pulls" \
+            -f title="Merge $HEAD into $BASE" \
+            -f head="$HEAD" \
+            -f base="$BASE" \
+            -f body="Opened automatically after a push to \`$HEAD\`. Later pushes are added to this pull request." \
+            --jq '"Opened: " + .html_url'
